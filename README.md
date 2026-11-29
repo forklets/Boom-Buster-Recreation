@@ -21,7 +21,7 @@ based the decompiler script to be more like loypolls one for opentower
 3. it finds the project folder on its own since the script is inside it. if it can't it'll ask, pick the folder with `BusterBeta.yyp` in it
 4. wait like 20 seconds, you get a popup when it's done
 
-it should say around 7690 files. that's the art, sounds and fonts, plus any stage/ghost files in `datafiles` that are different in your game folder. this is all synced to the 1.0.8.3 update (the lag fix one), so if your game is older update it on steam first or some of the backgrounds will come out wrong.
+it should say around 7690 files. that's the art, sounds and fonts, plus any stage/ghost files in `datafiles` that are different in your game folder. this is all synced to the 1.0.8.4 update. if your game is on a different version the script asks before it starts. newer versions should still rip fine, anything new or renamed just shows up in the missing list at the end. if your game is older, update it on steam first or some of the backgrounds will come out wrong.
 
 ## running it
 

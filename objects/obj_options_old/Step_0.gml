@@ -64,9 +64,9 @@ if (menu_selected == menu_video && selected_option == 1)
 menu_video.options[2] = $"TEXTURE FILTER:  {bool_onoff(global.texfilter)}";
 menu_video.options[3] = $"VSYNC: {bool_onoff(global.vsync)}";
 
-menu_audio.options[0] = $"MASTER VOL: {global.vol_master * 100}%";
-menu_audio.options[1] = $"BGM VOL: {global.vol_bgm * 100}%";
-menu_audio.options[2] = $"SFX VOL: {global.vol_sfx * 100}%";
+menu_audio.options[0] = $"MASTER VOL: {global.master_vol * 100}%";
+menu_audio.options[1] = $"BGM VOL: {global.bgm_vol * 100}%";
+menu_audio.options[2] = $"SFX VOL: {global.sfx_vol * 100}%";
 
 if (menu_selected == menu_audio && selected_option < 3)
 {
@@ -78,26 +78,26 @@ if (menu_selected == menu_audio && selected_option < 3)
             audio_play_sound(snd_nab, 0, false);
 
         if (selected_option == 0)
-            global.vol_master += 0.1 * _xAxis;
+            global.master_vol += 0.1 * _xAxis;
         else if (selected_option == 1)
-            global.vol_bgm += 0.1 * _xAxis;
+            global.bgm_vol += 0.1 * _xAxis;
         else if (selected_option == 2)
-            global.vol_sfx += 0.1 * _xAxis;
+            global.sfx_vol += 0.1 * _xAxis;
 
-        global.vol_master = clamp(global.vol_master, 0, 1);
-        global.vol_bgm = clamp(global.vol_bgm, 0, 1);
-        global.vol_sfx = clamp(global.vol_sfx, 0, 1);
-        global.vol_master = round(global.vol_master * 10) / 10;
-        global.vol_bgm = round(global.vol_bgm * 10) / 10;
-        global.vol_sfx = round(global.vol_sfx * 10) / 10;
+        global.master_vol = clamp(global.master_vol, 0, 1);
+        global.bgm_vol = clamp(global.bgm_vol, 0, 1);
+        global.sfx_vol = clamp(global.sfx_vol, 0, 1);
+        global.master_vol = round(global.master_vol * 10) / 10;
+        global.bgm_vol = round(global.bgm_vol * 10) / 10;
+        global.sfx_vol = round(global.sfx_vol * 10) / 10;
 
         with (obj_persistent)
             set_audio();
 
         ini_open("options.ini");
-        ini_write_real("OPTIONS", "Master Volume", global.vol_master);
-        ini_write_real("OPTIONS", "BGM Volume", global.vol_bgm);
-        ini_write_real("OPTIONS", "SFX Volume", global.vol_sfx);
+        ini_write_real("OPTIONS", "Master Volume", global.master_vol);
+        ini_write_real("OPTIONS", "BGM Volume", global.bgm_vol);
+        ini_write_real("OPTIONS", "SFX Volume", global.sfx_vol);
         ini_close();
     }
 }

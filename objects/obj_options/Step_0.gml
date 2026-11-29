@@ -92,7 +92,6 @@ if (menu_selected.menu == "remap")
                     var _key = _arr[j];
                     var _value = variable_struct_get(_inputs, _key);
                     var _current = string_lower(menu_selected.options[selected_option]);
-                    show_debug_message($"{i}: {_key} = {_current}");
 
                     if (_value == keyboard_lastkey)
                     {

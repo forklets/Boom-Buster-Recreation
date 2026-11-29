@@ -12,12 +12,6 @@ if (array_contains(global.stages_final, room))
 if (array_contains(global.stages_final_scroll, room) && !instance_exists(obj_paused))
 {
     get_cams();
-    instance_deactivate_object(obj_solid);
-    instance_deactivate_object(obj_semisolid);
-    instance_deactivate_object(obj_onewayL);
-    instance_deactivate_object(obj_onewayR);
-    instance_deactivate_object(obj_caution_semisolid);
-    instance_activate_region(camx - 384, camy - 192, 1792, 1272, true);
     instance_deactivate_object(obj_buzzsaw);
     instance_deactivate_object(obj_spike);
     instance_deactivate_object(par_enemy);

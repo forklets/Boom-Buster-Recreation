@@ -14,11 +14,25 @@ using UndertaleModLib.Util;
 
 EnsureDataLoaded();
 
-string version = Data.GeneralInfo.DisplayName.Content;
-if (!version.StartsWith("BOOM! Buster") || !version.EndsWith("1.0.8.3"))
+// the version the project files were last synced to. other versions still work as long as
+// the asset names match, so only stop on a different game and ask on a different version
+const string synced = "1.0.8.4";
+string displayName = Data.GeneralInfo.DisplayName?.Content ?? "";
+if (!displayName.StartsWith("BOOM! Buster"))
 {
-    ScriptError($"this project is synced to boom buster 1.0.8.3 but that data.win is \"{version}\". update the game on steam first");
+    ScriptError($"that data.win is \"{displayName}\", not boom buster. open the one in your BOOM! BUSTER game folder");
     return;
+}
+
+string found = Regex.Match(displayName, @"\d+(\.\d+)+").Value;
+if (found != synced)
+{
+    bool older = System.Version.TryParse(found, out var have) && have < System.Version.Parse(synced);
+    string why = older
+        ? "it's older, so some of the backgrounds will probably come out wrong. updating the game on steam first is the safer move"
+        : "anything added or renamed since then gets listed at the end as missing, everything else rips like normal";
+    if (!ScriptQuestion($"this project is synced to boom buster {synced} but that data.win is \"{displayName}\".\n\n{why}.\n\nrip it anyway?"))
+        return;
 }
 
 string proj = FindProject();
